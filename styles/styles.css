@@ -1,0 +1,253 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+/* Estilos del header */
+html{
+     background: linear-gradient(
+        135deg,
+        #080808 0%,
+        #4A1018 40%,
+        #5B2080 100%
+    );
+}
+h1 {
+    font-family: 'Bangers', cursive;
+    color: white;
+    text-align: center;
+    font-size: 5rem;
+    margin-bottom: 20px;
+}
+.mundo {
+    color: #ffffff;
+    text-shadow: 3px 3px 0px #7b2cbf;
+}
+.marvel {
+    color: #ed1d24;
+    text-shadow: 3px 3px 0px #7b2cbf;
+}
+/* Barra del header */
+.menu-header {
+    display: flex;
+    align-items: center;
+    padding: 10px 40px;
+}
+
+.nav {
+    flex: 1;
+    display: flex;
+    justify-content: center;    
+}
+
+.nav ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+}
+.nav ul li a:hover {
+    color: #ed1d24;
+}
+
+.btn {
+    background-color: #ed1d24;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+}
+/* Estilos del main */
+.secciones {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.secciones img {
+    width: 150px;
+    height: auto;
+    margin-right: 20px;
+    border-radius: 10px;
+}
+
+.section-title {
+    font-family: 'Bangers', cursive;
+    color: #ed1d24;
+    text-align: center;
+    font-size: 3rem;
+}
+
+.section-description {
+    font-family: 'Barlow', sans-serif;
+    color: #FFFFFF;
+    text-align: center;
+    font-size: 1.5rem;
+}
+
+main > section:first-child article {
+    width: 90%;
+    margin: 0 auto 40px auto;
+    text-align: center;
+}
+/* Estilos de cuenta regresiva */
+.doomsday {
+    text-align: center;
+    margin: 40px auto;
+}
+
+.video-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.video-container iframe {
+    width: 800px;
+    height: 450px;
+    border: none;
+}
+/* Estilos de la sección de películas */
+.peliculas-marvel {
+    padding: 20px;
+}
+
+.peliculas-marvel article {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.peliculas-marvel h3 {
+    font-family: 'Bangers', cursive;
+    color: #ed1d24;
+    font-size: 3rem;
+}
+
+.peliculas-marvel p {
+    font-family: 'Barlow', sans-serif;
+    color: #FFFFFF;
+    font-size: 1.5rem;
+}
+
+.peliculas-marvel img {
+    width: 300px;
+    height: auto;
+    border-radius: 10px;
+}
+/* Estilos de la sección de series */
+.series-marvel {
+    padding: 20px;
+}
+
+.series-marvel article {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.series-marvel h3 {
+    font-family: 'Bangers', cursive;
+    color: #ed1d24;
+    font-size: 3rem;
+}
+
+.series-marvel p {
+    font-family: 'Barlow', sans-serif;
+    color: #FFFFFF;
+    font-size: 1.5rem;
+}
+
+.series-marvel img {
+    width: 300px;
+    height: auto;
+    border-radius: 10px;
+}
+/* Estilos de la sección de programas */
+.programas-marvel {
+    padding: 20px;
+}
+.programas-marvel article {
+    text-align: center;
+    margin-bottom: 60px;
+}
+.programas-marvel h3 {
+    font-family: 'Bangers', cursive;
+    color: #ed1d24;
+    font-size: 3rem;
+}
+.programas-marvel p {
+    font-family: 'Barlow', sans-serif;
+    color: #FFFFFF;
+    font-size: 1.5rem;
+}
+.programas-marvel img {
+    width: 300px;
+    height: auto;
+    border-radius: 10px;
+}
+/* Estilos de la sección de contacto */
+.formulario-contacto {
+    width: 50%;
+    margin: 0 auto;
+    font-family: 'Barlow', sans-serif;
+    color: #FFFFFF;
+}
+.formulario-contacto div {
+    margin-bottom: 20px;
+}
+
+.formulario-contacto label {
+    display: block;
+    margin-bottom: 5px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 1.2rem;
+}
+
+.formulario-contacto input,
+.formulario-contacto textarea {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    font-family: 'Barlow', sans-serif;
+    font-size: 1rem;
+    border-radius: 5px;
+    border: none;
+}
+
+.formulario-contacto .btn {
+    display: block;
+    margin: 20px auto 0;
+    padding: 10px 30px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+/* Estilos del footer */
+.footer-info{
+    font-family: 'Barlow', sans-serif;
+    text-align: center;
+    padding: 20px;
+    color: #ed1d24;
+}
+.menu-footer{
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+.social-media{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+}
