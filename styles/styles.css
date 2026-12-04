@@ -5,6 +5,10 @@
   padding: 0;
   box-sizing: border-box;
 }
+img {
+  max-width: 100%;
+  height: auto;
+}
 
 /* Estilos del header */
 .fondo-sitio {
@@ -12,19 +16,12 @@
 }
 
 header {
-  position: relative;
-  padding-top: 30px;
-  padding-bottom: 30px;
-  padding-left: 140px;
+  padding: 30px 20px;
 }
 
 .logo-marvel {
-  width: 300px;
+  width: 280px;
   height: auto;
-  position: absolute;
-  left: 300px;
-  top: 50%;
-  transform: translateY(-50%);
 }
 
 .titulo-principal {
@@ -43,44 +40,33 @@ header {
   color: #ed1d24;
   text-shadow: 3px 3px 0px #7b2cbf;
 }
-/* Diseño responsive para el header */
-@media (max-width: 1800px) {
-  header {
-    padding: 20px;
-  }
 
-  header .logo-marvel {
-    position: static;
-    transform: none;
-    display: block;
-    margin: 0 auto;
-    width: 180px;
-    height: auto;
-  }
-
-  .titulo-principal {
-    font-size: 3.5rem;
-    margin-bottom: 30px;
-  }
-
-  .menu-header {
-    flex-direction: column;
-    gap: 20px;
-    padding: 10px;
-  }
-
-  .menu-header .nav ul {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-}
 /* Barra del header */
-.menu {
+header .menu {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 20px;
+}
+
+.menu-contenido {
+  display: flex;
+  flex: 1;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
   gap: 25px;
-  padding: 10px 40px;
+  min-width: 0;
+}
+
+header .menu::after {
+  content: "";
+  flex: 0 0 280px;
+}
+
+header .logo-marvel {
+  flex-shrink: 0;
 }
 
 .nav {
@@ -100,7 +86,6 @@ header {
   color: #ffffff;
   text-decoration: none;
   font-family: "Barlow", sans-serif;
-  font-weight: 400;
   font-weight: 800;
   font-size: 1.1rem;
   transition: color 0.3s ease;
@@ -110,35 +95,55 @@ header {
   color: #ed1d24;
 }
 
-.menu-header form {
+/* Formulario de búsqueda */
+header .menu form {
   display: flex;
   align-items: center;
   gap: 5px;
+}
+
+.buscador {
+  width: 200px;
+  height: 40px;
+  padding: 8px 12px;
+  border: 1px solid #ed1d24;
+  border-radius: 5px;
+  font-family: "Barlow", sans-serif;
+  font-size: 1rem;
+  outline-color: #7b2cbf;
 }
 
 .btn {
   background-color: #ed1d24;
   color: #ffffff;
   border: none;
+  height: 40px;
   padding: 0.5rem 1rem;
   border-radius: 5px;
   cursor: pointer;
+  font-family: "Barlow", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.btn:hover {
+  background-color: #7b2cbf;
 }
 /* Estilos del main */
 .secciones {
   display: flex;
   align-items: center;
-  margin-bottom: 30px;
+  gap: 20px;
+  padding: 20px;
   width: 80%;
-  margin-left: auto;
-  margin-right: auto;
+  margin: 0 auto 30px;
 }
 
 .secciones img {
   width: 150px;
   height: auto;
-  margin-right: 20px;
   border-radius: 10px;
+  flex-shrink: 0;
 }
 
 .section-title {
@@ -161,24 +166,30 @@ header {
 
 .bienvenida {
   width: 90%;
-  margin: 0 auto 40px auto;
+  padding: 20px;
+  margin: 0 auto 40px;
   text-align: center;
 }
+
 /* Estilos de cuenta regresiva */
 .doomsday {
   text-align: center;
+  padding: 20px;
   margin: 40px auto;
 }
 
 .video-container {
   display: flex;
   justify-content: center;
+  align-items: center;
   width: 100%;
 }
 
 .video-container iframe {
-  width: 800px;
-  height: 450px;
+  width: 100%;
+  max-width: 800px;
+  aspect-ratio: 16 / 9;
+  height: auto;
   border: none;
 }
 /* Estilos de películas, series y programas */
@@ -186,48 +197,107 @@ header {
 .peliculas-marvel,
 .series-marvel,
 .programas-marvel {
-  padding: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 30px;
+  padding: 30px;
+  max-width: 1800px;
+  margin: 0 auto;
 }
 
 .contenido-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  flex: 0 0 calc((100% - 60px) / 3);
+  min-width: 0;
   text-align: center;
-  margin-bottom: 60px;
+  background-color: rgba(0, 0, 0, 0.25);
+  border: 1px solid #7b2cbf;
+  border-radius: 15px;
+  padding: 30px;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.contenido-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 20px rgba(123, 44, 191, 0.5);
+}
+
+.contenido-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+}
+
+.contenido-info a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
 }
 
 .contenido-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80px;
+  width: 100%;
   font-family: "Bangers", cursive;
   font-weight: 400;
   color: #ed1d24;
-  font-size: 3rem;
+  font-size: 2rem;
 }
-
 .contenido-description {
   font-family: "Barlow", sans-serif;
   font-weight: 400;
   color: #ffffff;
-  font-size: 1.5rem;
+  font-size: 1.2rem;
 }
 
 .contenido-img {
-  width: 300px;
+  display: block;
+  width: 100%;
+  max-width: 250px;
   height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
   border-radius: 10px;
+  margin: 0 auto;
+}
+
+.contenido-toggle {
+  display: none;
 }
 /* Estilos de la sección de contacto */
 .formulario-contacto {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px;
   width: 50%;
-  margin: 0 auto;
+  max-width: 800px;
+  padding: 20px;
+  margin: 0 auto 40px;
   font-family: "Barlow", sans-serif;
   font-weight: 400;
   color: #ffffff;
 }
+
 .formulario-contacto div {
-  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 
 .formulario-contacto label {
-  display: block;
-  margin-bottom: 5px;
   font-family: "Barlow", sans-serif;
   font-weight: 400;
   font-size: 1.2rem;
@@ -245,9 +315,12 @@ header {
   border: none;
 }
 
+.formulario-contacto textarea {
+  resize: vertical;
+}
+
 .formulario-contacto .btn {
-  display: block;
-  margin: 20px auto 0;
+  align-self: center;
   padding: 10px 30px;
   font-family: "Barlow", sans-serif;
   font-weight: 400;
@@ -255,34 +328,312 @@ header {
   cursor: pointer;
 }
 
+.contacto-intro {
+  padding: 20px;
+}
+
 /* Estilos del footer */
+
+.footer-contenido {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-width: 0;
+  padding: 20px;
+}
+
 footer {
-  position: relative;
-  padding-left: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 30px 20px;
 }
 
 .footer-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
   font-family: "Barlow", sans-serif;
   font-weight: 400;
   text-align: center;
-  padding: 20px;
   color: #ffffff;
 }
-.footer-info h4 {
+
+.footer-info h2 {
   font-family: "Bangers", cursive;
   font-weight: 400;
   color: #ed1d24;
   text-align: center;
   font-size: 2rem;
 }
-.menu-footer {
-  display: flex;
-  justify-content: center;
-  padding: 20px;
+
+footer .logo-marvel {
+  flex-shrink: 0;
 }
+
 .social-media {
   display: flex;
   justify-content: center;
+  align-items: center;
   gap: 20px;
-  padding: 20px;
+}
+
+.footer-icon {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.3s ease;
+}
+
+.footer-icon:hover {
+  transform: scale(1.2);
+}
+
+footer .menu {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+footer .nav {
+  display: flex;
+  justify-content: center;
+}
+
+footer .nav ul {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  list-style: none;
+  gap: 30px;
+}
+
+footer::after {
+  content: "";
+  flex: 0 0 280px;
+}
+
+/*Responsive Design*/
+
+@media (max-width: 1500px) {
+  header .menu::after {
+    display: none;
+  }
+
+  .menu-contenido {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  header .logo-marvel {
+    width: 220px;
+  }
+
+  header .menu .nav ul {
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  footer::after {
+    display: none;
+  }
+
+  footer .logo-marvel {
+    width: 220px;
+  }
+}
+
+@media (max-width: 1200px) {
+  header,
+  footer {
+    padding: 20px;
+  }
+
+  header .logo-marvel {
+    width: 180px;
+    max-width: 100%;
+  }
+
+  footer .logo-marvel {
+    width: 180px;
+    height: auto;
+    max-width: 100%;
+  }
+
+  header .menu::after {
+    display: none;
+  }
+
+  .titulo-principal {
+    font-size: 3.5rem;
+    margin-bottom: 30px;
+  }
+
+  header .menu {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .menu-contenido {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 20px;
+  }
+
+  header .menu .nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  footer .nav ul {
+    gap: 15px;
+  }
+
+  footer {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .footer-contenido {
+    width: 100%;
+  }
+}
+
+/* Diseño responsive para tablet */
+
+@media (max-width: 992px) {
+  .peliculas-marvel,
+  .series-marvel,
+  .programas-marvel {
+    gap: 20px;
+  }
+  .contenido-card {
+    flex-basis: calc((100% - 20px) / 2);
+  }
+  .formulario-contacto {
+    width: 75%;
+  }
+}
+/* Diseño responsive para celular */
+
+@media (max-width: 576px) {
+  .titulo-principal {
+    font-size: clamp(2rem, 8vw, 3rem);
+    text-align: center;
+  }
+
+  .peliculas-marvel,
+  .series-marvel,
+  .programas-marvel {
+    gap: 15px;
+    padding: 20px;
+  }
+
+  .contenido-card {
+    flex-basis: 100%;
+    padding: 20px;
+    position: relative;
+  }
+
+  .contenido-title {
+    font-size: 1.8rem;
+    min-height: auto;
+  }
+
+  .contenido-title label {
+    display: block;
+    cursor: pointer;
+  }
+
+  .contenido-title label::after {
+    content: " +";
+    color: #ffffff;
+  }
+
+  .contenido-toggle {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .contenido-info {
+    display: none;
+  }
+
+  .contenido-toggle:checked ~ .contenido-info {
+    display: flex;
+  }
+
+  .contenido-toggle:checked + .contenido-title label::after {
+    content: " −";
+  }
+
+  .contenido-toggle:focus-visible + .contenido-title {
+    outline: 2px solid #ffffff;
+  }
+  .secciones {
+    flex-direction: column;
+    width: 90%;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .section-description {
+    font-size: 1.1rem;
+  }
+
+  .formulario-contacto {
+    width: 90%;
+  }
+
+  header .menu form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  header .buscador {
+    flex: 1;
+    min-width: 0;
+    max-width: 200px;
+  }
+
+  header .menu .btn {
+    flex-shrink: 0;
+  }
+
+  .footer-info {
+    width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  footer .nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .social-media {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
 }
